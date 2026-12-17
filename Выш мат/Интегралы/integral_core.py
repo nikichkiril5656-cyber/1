@@ -115,22 +115,4 @@ def calc_double(f_text, limits_text):
 
     try:
         if a is None:
-            lines.append("\nНеопределённый двойной интеграл:")
-            res = sp.integrate(f, x, y)
-            lines.append(f"∫∫ {f} dx dy = {res} + C")
-        else:
-            lines.append(f"\nОпределённый двойной интеграл:")
-            lines.append(f"x от {a} до {b}, y от {c} до {d}")
-
-            inner = sp.integrate(f, (y, c, d))
-            lines.append(f"1. Внутренний интеграл по y: {inner}")
-
-            res = sp.integrate(inner, (x, a, b))
-            lines.append(f"2. Внешний интеграл по x: {res}")
-
-            if res.is_number:
-                lines.append(f"Приближённо: {float(res.evalf()):.6f}")
-    except Exception as e:
-        lines.append(f"\nНе удалось взять интеграл: {e}")
-
-    return "\n".join(lines)
+            lines.append("\nНеопределённый двойной интеграл
