@@ -25,13 +25,12 @@ def parse_order(text, default=1):
 
 
 def detect_variable(expr):
-    free = expr.free_symbols
-    if y in free:
+    if y in expr.free_symbols:
         return y
     return x
 
 
-# ==================== ПРОИЗВОДНАЯ ====================
+# ПРОИЗВОДНАЯ ВЫСШЕГО ПОРЯДКА
 
 def calc_derivative(f_text, order_text="", var_text=""):
     lines = []
@@ -67,7 +66,6 @@ def calc_derivative(f_text, order_text="", var_text=""):
         lines.append(f"\nПроизводная {n}-го порядка:")
         lines.append(f"d^{n}/d{var}^{n} ({f}) = {res}")
 
-        # Упрощённый вид
         simplified = sp.simplify(res)
         if simplified != res:
             lines.append(f"Упрощённо: {simplified}")
@@ -118,41 +116,5 @@ def calc_derivative_steps(f_text, order_text="", var_text=""):
             lines.append(f"Упрощённо: {simplified}")
     except Exception as e:
         lines.append(f"\nОшибка шагов: {e}")
-
-    return "\n".join(lines)
-
-
-def calc_partial(f_text, order_x_text="", order_y_text=""):
-    lines = []
-    try:
-        f = parse_expr(f_text)
-    except Exception as e:
-        return f"Ошибка ввода функции: {e}"
-
-    try:
-        nx = parse_order(order_x_text, default=1)
-        ny = parse_order(order_y_text, default=0)
-    except Exception as e:
-        return f"Ошибка ввода порядков: {e}"
-
-    lines.append(f"Функция: f = {f}")
-    lines.append(f"Порядок по x: {nx}")
-    lines.append(f"Порядок по y: {ny}")
-
-    try:
-        res = f
-        if nx > 0:
-            res = sp.diff(res, x, nx)
-        if ny > 0:
-            res = sp.diff(res, y, ny)
-
-        lines.append(f"\nЧастная производная:")
-        lines.append(f"∂^{nx + ny} f / (∂x^{nx} ∂y^{ny}) = {res}")
-
-        simplified = sp.simplify(res)
-        if simplified != res:
-            lines.append(f"Упрощённо: {simplified}")
-    except Exception as e:
-        lines.append(f"\nНе удалось вычислить производную: {e}")
 
     return "\n".join(lines)
